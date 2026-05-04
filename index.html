@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placa-Mãe | Reparo Sustentável</title>
+    <style>
+        /* Variáveis de Cores e Estilos Básicos */
+        :root {
+            --primary-color: #1a252c; /* Azul escuro tecnológico */
+            --secondary-color: #27ae60; /* Verde sustentabilidade */
+            --accent-color: #f39c12; /* Ouro/Cobre remetendo a circuitos */
+            --bg-light: #f8f9fa;
+            --text-dark: #333;
+            --text-light: #fff;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navegação */
+        nav {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--text-light);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section (Início) */
+        .hero {
+            background: linear-gradient(rgba(26, 37, 44, 0.8), rgba(26, 37, 44, 0.8)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            color: var(--text-light);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+        }
+
+        /* Seções Gerais */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+        }
+
+        /* Sobre Nós */
+        .sobre-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .sobre-text {
+            flex: 1;
+        }
+
+        .sobre-text h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .sobre-img {
+            flex: 1;
+            background-color: #ddd;
+            height: 300px;
+            border-radius: 10px;
+            background: url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') center/cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Serviços / Diferenciais */
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card-servico {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border-bottom: 4px solid var(--secondary-color);
+            transition: transform 0.3s;
+        }
+
+        .card-servico:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-servico h3 {
+            margin: 15px 0;
+            color: var(--primary-color);
+        }
+
+        /* Equipe (Organograma) */
+        .equipe-bg {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .equipe-bg .section-title {
+            color: var(--text-light);
+        }
+
+        .equipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .membro-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 15px auto;
+        }
+
+        .membro-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .membro-card .cargo {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #777;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Em um projeto real, aqui entraria um menu hamburguer */
+            }
+            .sobre-container {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            Placa<span>Mãe</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre Nós</a></li>
+            <li><a href="#diferenciais">Nossos Diferenciais</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <h1>Onde todo eletrônico é bem-vindo.</h1>
+        <p>Democratizamos o acesso à tecnologia através do reparo sustentável e da economia circular. Não trocamos peças à toa, nós salvamos placas.</p>
+        <a href="#sobre" class="btn">Conheça nosso ciclo</a>
+    </header>
+
+    <section id="sobre">
+        <div class="sobre-container">
+            <div class="sobre-text">
+                <h2>A Revolta Necessária</h2>
+                <p>Nossa empresa nasceu de um questionamento: <strong>por que descartamos tanta tecnologia que ainda tem vida?</strong></p>
+                <br>
+                <p>O mercado tradicional foca em substituir módulos inteiros, encarecendo o conserto e gerando lixo eletrônico (e-waste). Na Placa-Mãe, adotamos a <strong>Inclusão Tecnológica</strong>. Nós aceitamos os aparelhos que os outros rejeitam. Recuperamos circuitos, compramos sua sucata e devolvemos vida aos equipamentos por uma fração do preço.</p>
+            </div>
+            <div class="sobre-img"></div>
+        </div>
+    </section>
+
+    <section id="diferenciais" style="background-color: #fff;">
+        <h2 class="section-title">Como Funciona Nosso Ecossistema</h2>
+        <div class="servicos-grid">
+            <div class="card-servico">
+                <h3>Venda e Avaliação Justa</h3>
+                <p>Não quer consertar? Nós avaliamos e compramos seu eletrônico estragado por um valor simbólico ou créditos em loja. Nada vai para o lixo em vão.</p>
+            </div>
+            <div class="card-servico">
+                <h3>Mineração Urbana</h3>
+                <p>Desmontamos as sucatas, testamos e catalogamos componentes vitais. Criamos nosso próprio estoque de peças originais para baratear o seu reparo.</p>
+            </div>
+            <div class="card-servico">
+                <h3>Engenharia de Reparo</h3>
+                <p>Nossa equipe técnica não apenas "troca telas". Nós operamos na raiz do problema, realizando microssoldagem e reparo avançado em placas-mãe.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipe" class="equipe-bg">
+        <h2 class="section-title">Nossa Placa-Mãe (Equipe)</h2>
+        <p style="text-align: center; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto;">
+            Assim como os circuitos de uma placa, nossa equipe de 4 especialistas trabalha 100% conectada para fazer o ciclo girar.
+        </p>
+        
+        <div class="equipe-grid">
+            <div class="membro-card">
+                <div class="avatar">M</div>
+                <h3>Murilo</h3>
+                <div class="cargo">CEO / Diretoria</div>
+                <p>O processador da empresa. Cuida da estratégia financeira, parcerias B2B e garante que a inovação seja acessível a todos.</p>
+            </div>
+
+            <div class="membro-card">
+                <div class="avatar">L</div>
+                <h3>Laryssa</h3>
+                <div class="cargo">Atendimento e Vendas</div>
+                <p>A linha de frente. Responsável por orçamentos, relacionamento com o cliente e a avaliação técnica inicial da sua sucata.</p>
+            </div>
+
+            <div class="membro-card">
+                <div class="avatar">Ma</div>
+                <h3>Maria</h3>
+                <div class="cargo">Logística e Triagem</div>
+                <p>O coração da economia circular. Desmonta aparelhos, abastece o estoque de peças vivas e garante o descarte 100% ecológico do resto.</p>
+            </div>
+
+            <div class="membro-card">
+                <div class="avatar">A</div>
+                <h3>Ana</h3>
+                <div class="cargo">Núcleo Técnico</div>
+                <p>A mão na massa. Realiza a mágica nos circuitos, soldagem avançada e o controle de qualidade rigoroso antes de devolver seu aparelho.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Placa-Mãe. Todos os direitos reservados. Promovendo a Economia Circular na Tecnologia.</p>
+    </footer>
+
+</body>
+</html>
